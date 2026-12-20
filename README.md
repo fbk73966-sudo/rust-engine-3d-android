@@ -3,9 +3,11 @@
 Viewport 3D Bevy di Android (NativeActivity + pembungkus Java), dibuild lewat GitHub Actions.
 
 ## Ambil APK
-1. Buka tab **Actions**, pilih run terbaru yang hijau.
-2. Unduh artifact `rust_engine_game-apk` (zip), ekstrak, install APK-nya.
-3. Build ulang manual: Actions -> Build APK -> Run workflow.
+Langsung dari **Releases** (APK, bukan zip):
+https://github.com/fbk73966-sudo/rust-engine-3d-android/releases/latest/download/rust_engine_game.apk
+
+Alternatif: tab **Actions** -> run hijau -> Artifacts `rust_engine_game-apk` (zip).
+Build ulang manual: Actions -> Build APK -> Run workflow.
 
 ## Build lokal di Termux
 `bash build.sh` (butuh rust, aapt2, d8, zipalign, apksigner).
