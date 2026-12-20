@@ -1,4 +1,4 @@
-package com.rustengine.game;
+package com.rsedit;
 
 import android.app.NativeActivity;
 import android.os.Build;
@@ -6,8 +6,11 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 
-/** Cangkang tipis: semua logika di Rust (librust_engine_game.so). */
-public class MainActivity extends NativeActivity {
+/**
+ * Viewport 3D (Bevy). Berjalan di proses terpisah (":viewport", lihat manifest),
+ * jadi kalau Rust crash, IDE tidak ikut tertutup.
+ */
+public class ViewportActivity extends NativeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

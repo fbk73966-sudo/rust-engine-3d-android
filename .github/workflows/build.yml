@@ -37,8 +37,8 @@ jobs:
       - name: Unggah APK
         uses: actions/upload-artifact@v4
         with:
-          name: rust_engine_game-apk
-          path: build/rust_engine_game.apk
+          name: rust_engine_ide-apk
+          path: build/rust_engine_ide.apk
           if-no-files-found: error
 
       - name: Terbitkan ke Releases
@@ -49,4 +49,4 @@ jobs:
           target_commitish: ${{ github.sha }}
           make_latest: true
           generate_release_notes: true
-          files: build/rust_engine_game.apk
+          files: build/rust_engine_ide.apk

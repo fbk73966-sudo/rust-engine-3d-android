@@ -1,31 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.rustengine.game">
+    package="com.rsedit">
 
     <uses-feature android:glEsVersion="0x00030001" android:required="true" />
     <uses-feature android:name="android.hardware.vulkan.version" android:version="0x400003" android:required="false" />
 
     <application
-        android:label="Rust Engine Game"
+        android:label="Rust Engine IDE"
         android:hasCode="true"
         android:extractNativeLibs="true"
         android:allowBackup="false">
 
+        <!-- IDE: editor kode, file tree, log -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="Rust Engine Game"
+            android:label="Rust Engine IDE"
             android:launchMode="singleTask"
-            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
-            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode|density|keyboard|navigation|fontScale|locale|layoutDirection">
-
-            <!-- Nama library Rust tanpa awalan "lib" dan tanpa ".so" -->
-            <meta-data android:name="android.app.lib_name" android:value="rust_engine_game" />
-
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode|density|keyboard|navigation|fontScale">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+
+        <!-- Viewport 3D Bevy, proses terpisah -->
+        <activity
+            android:name=".ViewportActivity"
+            android:exported="false"
+            android:process=":viewport"
+            android:label="Viewport 3D"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode|density|keyboard|navigation|fontScale|locale|layoutDirection">
+            <!-- Nama library Rust tanpa awalan "lib" dan tanpa ".so" -->
+            <meta-data android:name="android.app.lib_name" android:value="rust_engine_game" />
         </activity>
     </application>
 </manifest>

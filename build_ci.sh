@@ -21,13 +21,13 @@ mkdir -p "$OUT/classes" "$OUT/stage/lib/arm64-v8a"
 
 echo "[1/6] aapt2 link"
 aapt2 link -o "$OUT/base.apk" -I "$ANDROID_JAR" \
-  --manifest AndroidManifest.xml \
+  --manifest AndroidManifest.xml -A assets \
   --min-sdk-version 26 --target-sdk-version 29 \
-  --version-code 1 --version-name 0.1
+  --version-code 1 --version-name 0.2
 
 echo "[2/6] javac"
 javac --release 8 -classpath "$ANDROID_JAR" -d "$OUT/classes" \
-  java/com/rustengine/game/MainActivity.java
+  $(find java -name '*.java')
 
 echo "[3/6] d8"
 d8 --lib "$ANDROID_JAR" --release --output "$OUT/stage" \
@@ -44,9 +44,9 @@ zipalign -f -p 4 "$OUT/app.unaligned.apk" "$OUT/app.aligned.apk"
 echo "[6/6] apksigner"
 if [ ! -f "$KEYSTORE" ]; then
   keytool -genkeypair -keystore "$KEYSTORE" -storepass android -keypass android \
-    -alias key -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Rust Engine Game"
+    -alias key -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Rust Engine IDE"
 fi
 apksigner sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android \
-  --out "$OUT/rust_engine_game.apk" "$OUT/app.aligned.apk"
+  --out "$OUT/rust_engine_ide.apk" "$OUT/app.aligned.apk"
 
-echo "SELESAI: $OUT/rust_engine_game.apk"
+echo "SELESAI: $OUT/rust_engine_ide.apk"
